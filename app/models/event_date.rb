@@ -24,6 +24,8 @@
 #  fk_rails_...  (volunteer_id => users.id)
 #
 class EventDate < ApplicationRecord
+  default_scope { where(chesed_train_id: Event.select(:id)) }
+
   belongs_to :chesed_train, class_name: 'Event'
   belongs_to :volunteer, class_name: 'User', optional: true
   has_many :selections, dependent: :destroy

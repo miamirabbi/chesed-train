@@ -26,6 +26,8 @@
 #  fk_rails_...  (volunteer_id => users.id)
 #
 class Selection < ApplicationRecord
+  default_scope { where(potluck_id: Event.select(:id)).or(where(event_date_id: EventDate.select(:id))) }
+
   belongs_to :event_date, optional: true
   belongs_to :potluck, optional: true
   belongs_to :volunteer, class_name: 'User', optional: true

@@ -24,5 +24,5 @@
               %td.p-2.border= "$#{number_with_delimiter(event.total_donated.to_i)}"
               %td.p-2.border.whitespace-nowrap= event.deleted_at.strftime('%b %-d, %Y %-I:%M %p')
               %td.p-2.border.whitespace-nowrap
-                = button_to 'Restore', restore_admin_recycle_bin_path(event), method: :patch, form_class: 'inline', class: 'text-blue-600 underline mr-3', data: { testid: "recycle-bin-restore-#{event.id}" }
-                = button_to 'Delete forever', admin_recycle_bin_path(event), method: :delete, form_class: 'inline', class: 'text-red-600 underline', data: { turbo_confirm: "Permanently delete #{event.name}? This cannot be undone.", testid: "recycle-bin-delete-#{event.id}" }
+                = button_to 'Restore', restore_admin_recycle_bin_path(event.id), method: :patch, form_class: 'inline', class: 'text-blue-600 underline mr-3', data: { testid: "recycle-bin-restore-#{event.id}" }
+                = button_to 'Delete forever', admin_recycle_bin_path(event.id), method: :delete, form_class: 'inline', class: 'text-red-600 underline', data: { turbo_confirm: "Permanently delete #{event.name}? This cannot be undone.", testid: "recycle-bin-delete-#{event.id}" }

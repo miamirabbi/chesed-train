@@ -78,7 +78,7 @@ class DonationsController < ApplicationController
     session = Stripe::Checkout::Session.retrieve(params[:session_id].to_s)
     return redirect_to(root_path, alert: 'Invalid donation') unless session.payment_status == 'paid'
 
-    @event = Event.find(session.metadata['event_id'])
+    @event = Event.unscoped.find(session.metadata['event_id'])
     @amount = session.amount_total.to_i / 100
     record_donation(session) unless Donation.exists?(stripe_session_id: session.id)
   rescue Stripe::StripeError, ActiveRecord::RecordNotFound
