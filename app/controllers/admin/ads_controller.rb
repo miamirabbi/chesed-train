@@ -43,7 +43,7 @@ module Admin
 
     def destroy
       @ad.destroy
-      redirect_to admin_ads_path
+      redirect_to admin_ads_path, status: :see_other
       flash[:notice] = 'Ad destroyed'
     end
 

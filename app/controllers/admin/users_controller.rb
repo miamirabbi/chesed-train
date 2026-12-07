@@ -52,13 +52,13 @@ module Admin
 
       if @user.destroy
         respond_to do |format|
-          format.html { redirect_to admin_users_path, notice: 'User deleted' }
+          format.html { redirect_to admin_users_path, notice: 'User deleted', status: :see_other }
           format.js # You need a corresponding destroy.js.erb to handle the view update via AJAX
         end
 
       else
         respond_to do |format|
-          format.html { redirect_to admin_users_path, notice: 'User is linked to an event and cannot be deleted' }
+          format.html { redirect_to admin_users_path, notice: 'User is linked to an event and cannot be deleted', status: :see_other }
           format.js # You need a corresponding destroy.js.erb to handle the view update via AJAX
         end
 
