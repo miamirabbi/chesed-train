@@ -53,6 +53,13 @@
           %input{ type: 'radio', name: 'donation_goal', value: '5000', class: 'mr-3 w-5 h-5' }
           %span.text-secondary.font-medium $5,000
 
+        %label.col-span-2.flex.items-center.p-4.bg-amber-50.rounded-xl.cursor-pointer.border-2.border-transparent.hover:border-secondary.transition
+          %input{ type: 'radio', name: 'donation_goal', value: 'other', id: 'donation-goal-other', class: 'mr-3 w-5 h-5', data: { testid: 'donation-goal-other-radio' } }
+          %span.text-secondary.font-medium.mr-3 Other
+          .flex.items-center.flex-grow.bg-white.border.border-secondary.rounded-xl.px-3
+            %span.text-secondary.font-medium $
+            %input{ type: 'number', name: 'custom_donation_goal', min: '1', max: '1000000', step: '1', inputmode: 'numeric', placeholder: 'Enter amount', class: 'w-full border-0 focus:ring-0 py-2 pl-1 text-secondary', onfocus: "document.getElementById('donation-goal-other').checked = true", data: { testid: 'donation-goal-custom-input' } }
+
       %p.text-secondary.text-xs.mb-6
         A platform fee and a processing fee are applied to each donation.
 

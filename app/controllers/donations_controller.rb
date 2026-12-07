@@ -61,12 +61,16 @@ class DonationsController < ApplicationController
       return
     end
 
-    goal = params[:donation_goal].to_i
-    if goal > 0
+    goal = if params[:donation_goal] == 'other'
+             params[:custom_donation_goal].to_s.delete(',$').to_i
+           else
+             params[:donation_goal].to_i
+           end
+    if goal.between?(1, 1_000_000)
       @event.update(donation_goal: goal, donations_enabled: true, total_donated: 0)
       redirect_to chesed_train_path(@event), notice: 'Donation fund has been set up!'
     else
-      redirect_to setup_donation_chesed_train_path(@event), alert: 'Please select a goal amount'
+      redirect_to setup_donation_chesed_train_path(@event), alert: 'Please select or enter a goal amount'
     end
   end
 
