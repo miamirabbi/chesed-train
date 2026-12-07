@@ -44,7 +44,7 @@
                   %h3.text-xs.font-medium.text-gray-500.uppercase.mb-2
                     Event Name
                   %p.text-sm.font-medium.text-gray-800
-                    = v.chesed_train.name
+                    = v.chesed_train&.name
                 %div
                   %h3.text-xs.font-medium.text-gray-500.uppercase.mb-2
                     Event Type
@@ -62,7 +62,7 @@
                   %h3.text-xs.font-medium.text-gray-500.uppercase.mb-2
                     Event Name
                   %p.text-sm.font-medium.text-gray-800
-                    = v.potluck.name
+                    = v.potluck&.name || v.event_date&.chesed_train&.name
                 %div
                   %h3.text-xs.font-medium.text-gray-500.uppercase.mb-2
                     Event Type
