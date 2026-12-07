@@ -141,6 +141,7 @@ class ChesedTrainsController < ApplicationController
   end
 
   def redirect_after_update
+    AdminNotifier.event_created(@event)
     if current_user.guest?
       redirect_to steps_chesed_train_path(@event, step: 5)
     else

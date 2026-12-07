@@ -16,4 +16,7 @@
         = link_to 'View', admin_potluck_path(event), class: 'hover:text-secondary'
       - else
         = link_to 'View', admin_chesed_train_path(event), class: 'hover:text-secondary'
-      = link_to "Delete", admin_event_path(event), data: { turbo_method: :delete, turbo_confirm: "Are you sure?"}, class: 'text-red-500'
+      - raised = event.total_donated.to_i
+      - helpers_count = event.volunteers.count
+      - warning = raised.positive? || helpers_count.positive? ? "WARNING: #{event.name} has $#{raised} in donations and #{helpers_count} volunteer(s). " : ''
+      = link_to "Delete", admin_event_path(event), data: { turbo_method: :delete, turbo_confirm: "#{warning}Move #{event.name} to the Recycle Bin?", testid: "admin-delete-event-#{event.id}" }, class: 'text-red-500'

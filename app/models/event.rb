@@ -47,6 +47,8 @@ class Event < ApplicationRecord
 
   enum :status, { opened: 0, closed: 1 }
 
+  default_scope { where(deleted_at: nil) }
+
   belongs_to :owner, class_name: 'User'
   has_many :volunteer_events, dependent: :destroy
   has_many :updates, dependent: :destroy

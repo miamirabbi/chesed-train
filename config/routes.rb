@@ -79,6 +79,10 @@ Rails.application.routes.draw do
     resources :events
     resources :ads
     resources :feedbacks, only: %i[index show destroy]
+    resources :donations, only: %i[index]
+    resources :recycle_bin, only: %i[index destroy], controller: 'recycle_bin' do
+      patch :restore, on: :member
+    end
     get 'reports/users_report', to: 'reports#users_report', defaults: { format: 'xlsx' }, as: :users_report
     get 'reports/ads_report', to: 'reports#ads_report', defaults: { format: 'xlsx' }, as: :ads_report
     get 'reports/potlucks_report', to: 'reports#potluck_events_report', defaults: { format: 'xlsx' },

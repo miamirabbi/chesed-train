@@ -92,6 +92,7 @@ class DonationsController < ApplicationController
     Donation.create!(event: @event, stripe_session_id: session.id, amount: @amount,
                      donor_name: donor_name, donor_email: session.metadata['donor_email'])
     @event.increment!(:total_donated, @amount)
+    AdminNotifier.donation(@event, @amount, donor_name)
     notify_donation(@event.owner, donor_name)
     recipient = User.find_by(email_address: @event.recipent_email) if @event.recipent_email.present?
     notify_donation(recipient, donor_name)

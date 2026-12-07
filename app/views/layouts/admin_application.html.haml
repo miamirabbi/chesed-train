@@ -22,6 +22,8 @@
           = link_to 'Potlucks', admin_potlucks_path, class: 'link-to'
           = link_to 'Ads', admin_ads_path, class: 'link-to'
           = link_to 'Feedback', admin_feedbacks_path, class: 'link-to'
+          = link_to 'Donations', admin_donations_path, class: 'link-to', data: { testid: 'admin-nav-donations' }
+          = link_to 'Recycle Bin', admin_recycle_bin_index_path, class: 'link-to', data: { testid: 'admin-nav-recycle-bin' }
           %span.text-white
             \|
             = render_breadcrumbs separator: ' | '

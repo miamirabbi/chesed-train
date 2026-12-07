@@ -1,0 +1,36 @@
+.p-6.w-full{ data: { testid: 'admin-donations-page' } }
+  %h1.text-2xl.font-bold.mb-2 Donations
+  %p.text-secondary.text-sm.mb-4 Every paid donation from Stripe, newest first.
+
+  - if @error
+    %p.text-red-600{ data: { testid: 'donations-error' } }= "Could not load donations from Stripe: #{@error}"
+  - elsif @rows.empty?
+    %p.text-secondary No donations yet.
+  - else
+    %p.mb-3.font-semibold{ data: { testid: 'donations-total' } }= "Total: $#{number_with_delimiter(@rows.sum { |r| r[:amount] })} from #{@rows.size} donations"
+    .overflow-x-auto
+      %table.w-full.border-collapse
+        %thead
+          %tr.bg-gray-100
+            %th.p-2.text-left.border Date
+            %th.p-2.text-left.border Amount
+            %th.p-2.text-left.border Train
+            %th.p-2.text-left.border Donor
+            %th.p-2.text-left.border Email
+            %th.p-2.text-left.border Stripe payment
+        %tbody
+          - @rows.each do |row|
+            - event = @events[row[:event_id]]
+            %tr.border-b
+              %td.p-2.border.whitespace-nowrap= row[:date].strftime('%b %-d, %Y')
+              %td.p-2.border= "$#{number_with_delimiter(row[:amount])}"
+              %td.p-2.border
+                - if event.nil?
+                  %span.text-red-600.font-semibold= "Deleted train ##{row[:event_id]}"
+                - elsif event.deleted_at
+                  = link_to "#{event.name} (in Recycle Bin)", admin_recycle_bin_index_path, class: 'text-orange-600 underline'
+                - else
+                  = link_to event.name, (event.is_a?(Potluck) ? potluck_path(event) : chesed_train_path(event)), class: 'text-blue-600 underline'
+              %td.p-2.border= row[:donor].presence || '-'
+              %td.p-2.border= row[:email].presence || '-'
+              %td.p-2.border.text-xs= row[:payment]
