@@ -2,6 +2,7 @@
   %tr.hover:bg-gray-100
     %td.px-6.py-4.whitespace-nowrap.text-sm.font-medium.text-gray-800 
       = user.name
+      = render 'admin/shared/guest_badge' if user.guest?
     %td.px-6.py-4.whitespace-nowrap.text-sm.text-gray-800 
       = user.email_address
     %td.px-6.py-4.whitespace-nowrap.text-sm.text-gray-800 

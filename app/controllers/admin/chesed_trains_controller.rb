@@ -3,7 +3,7 @@ module Admin
     before_action :find_chesed_train, except: [:index]
 
     def index
-      @events = Event.joins(:owner).where(status: :opened, type: 'ChesedTrain', users: { guest: false })
+      @events = filter_events_by_guest(Event.where(status: :opened, type: 'ChesedTrain'))
       @type = 'chesed'
     end
 

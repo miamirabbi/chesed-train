@@ -3,7 +3,8 @@
     %td.px-6.py-4.whitespace-nowrap.text-sm.font-medium.text-gray-800 
       = event.name
     %td.px-6.py-4.whitespace-nowrap.text-sm.text-gray-800 
-      = event.owner.name
+      = event.owner&.name || '(no organizer)'
+      = render 'admin/shared/guest_badge' if event.owner&.guest?
     %td.px-6.py-4.whitespace-nowrap.text-sm.text-gray-800 
       = event.type
     %td.px-6.py-4.whitespace-nowrap.text-sm.text-gray-800 

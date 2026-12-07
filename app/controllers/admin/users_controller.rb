@@ -3,7 +3,7 @@ module Admin
     before_action :find_user, except: %i[index new create]
 
     def index
-      @users = User.where(guest: false).order(:last_name)
+      @users = filter_users_by_guest(User.all).order(:last_name)
     end
 
     def new

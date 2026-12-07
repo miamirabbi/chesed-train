@@ -1,0 +1,4 @@
+- current = params[:show].presence_in(%w[members guests]) || 'all'
+.flex.flex-row.gap-2.mb-4{ data: { testid: 'guest-filter' } }
+  - { 'all' => 'All', 'members' => 'Members', 'guests' => 'Guests' }.each do |key, label|
+    = link_to label, url_for(request.query_parameters.merge(show: key == 'all' ? nil : key)), class: "px-3 py-1 rounded-full border text-sm #{current == key ? 'bg-primary-original text-white border-primary-original' : 'border-gray-300 text-gray-700 hover:bg-gray-100'}", data: { testid: "guest-filter-#{key}" }
