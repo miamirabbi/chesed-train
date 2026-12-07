@@ -1,7 +1,7 @@
 module Admin
   class EventsController < CheckRoleController
     def destroy
-      @event = Event.find(params[:id])
+      @event = Event.friendly.find(params[:id])
       notice = begin
         @event.destroy ? 'Event deleted' : 'Event could not be deleted'
       rescue ActiveRecord::InvalidForeignKey => e
