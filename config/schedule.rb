@@ -10,6 +10,3 @@ every 1.day, at: '8:00am' do
   rake 'event_reminder:send'
 end
 
-every 3.hours do
-  rake 'bot_removal:send'
-end
