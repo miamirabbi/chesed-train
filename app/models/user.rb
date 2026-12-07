@@ -39,17 +39,17 @@ class User < ApplicationRecord
 
   has_secure_password
   has_many :sessions, dependent: :destroy
-  has_many :events, foreign_key: :owner_id, dependent: :destroy
+  has_many :events, foreign_key: :owner_id, dependent: :restrict_with_error
   has_many :selections_as_volunteer, class_name: 'Selection', foreign_key: 'volunteer_id'
   has_many :event_dates_as_volunteer, class_name: 'EventDate', foreign_key: 'volunteer_id'
-  has_many :owned_events, class_name: 'Event', foreign_key: 'owner_id', dependent: :destroy
+  has_many :owned_events, class_name: 'Event', foreign_key: 'owner_id', dependent: :restrict_with_error
 
   validates :email_address, uniqueness: true
   after_create :send_welcome_message
   after_save :still_guest?
 
   has_many :volunteer_events, dependent: :destroy
-  has_many :events, through: :volunteer_events, dependent: :destroy
+  has_many :events, through: :volunteer_events
   before_save :normalize_email
   before_destroy :nullify_selections
 
