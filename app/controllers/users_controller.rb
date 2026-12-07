@@ -61,11 +61,20 @@ class UsersController < ApplicationController
 
   # DELETE /users/1 or /users/1.json
   def destroy
-    @user.destroy!
+    deleted = begin
+      @user.destroy
+    rescue ActiveRecord::InvalidForeignKey
+      false
+    end
 
     respond_to do |format|
-      format.html { redirect_to users_path, status: :see_other, notice: 'User was successfully destroyed.' }
-      format.json { head :no_content }
+      if deleted
+        format.html { redirect_to root_path, status: :see_other, notice: 'Your account was deleted.' }
+        format.json { head :no_content }
+      else
+        format.html { redirect_to user_path(@user), status: :see_other, alert: 'Your account is linked to a Chesed Train or Joint Meal and cannot be deleted. Please contact us.' }
+        format.json { head :unprocessable_entity }
+      end
     end
   end
 
