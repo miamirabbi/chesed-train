@@ -50,7 +50,13 @@ module Admin
     def destroy
       @user = User.find(params[:id])
 
-      if @user.destroy
+      deleted = begin
+        @user.destroy
+      rescue ActiveRecord::InvalidForeignKey
+        false
+      end
+
+      if deleted
         respond_to do |format|
           format.html { redirect_to admin_users_path, notice: 'User deleted', status: :see_other }
           format.js # You need a corresponding destroy.js.erb to handle the view update via AJAX

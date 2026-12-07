@@ -14,7 +14,7 @@ module Admin
 
     def destroy
       @feedback.destroy
-      redirect_to admin_feedbacks_path, notice: 'Deleted.'
+      redirect_to admin_feedbacks_path, notice: 'Deleted.', status: :see_other
     end
 
     private
