@@ -34,7 +34,7 @@ class DonationsController < ApplicationController
         quantity: 1
       }],
       mode: 'payment',
-      success_url: donation_success_url(event_id: @event.id, amount: amount, donor_name: params[:donor_name]),
+      success_url: "#{request.base_url}/donation-success?session_id={CHECKOUT_SESSION_ID}",
       cancel_url: donate_chesed_train_url(@event),
       metadata: {
         event_id: @event.id,
@@ -75,47 +75,39 @@ class DonationsController < ApplicationController
   end
 
   def success
-    event_id = params[:event_id]
-    amount = params[:amount].to_i
-    donor_name = params[:donor_name]
-    
-    if event_id.present? && amount > 0
-      event = Event.find(event_id)
-      event.increment!(:total_donated, amount)
-      @event = event
-      @amount = amount
-      
-      # Send notifications to organizer
-      if event.owner.present?
-        # Email notification
-        DonationMailer.donation_received(event.owner, event, amount, donor_name).deliver_later
-        
-        # SMS notification
-        TwilioService.call(event.owner, 'donation_received', amount: amount)
-      end
-      
-      # Send notification to recipient if they have an account
-      if event.recipent_email.present?
-        recipient_user = User.find_by(email_address: event.recipent_email)
-        if recipient_user.present?
-          DonationMailer.donation_received(recipient_user, event, amount, donor_name).deliver_later
-          TwilioService.call(recipient_user, 'donation_received', amount: amount)
-        end
-      end
-    else
-      redirect_to root_path, alert: 'Invalid donation'
-    end
+    session = Stripe::Checkout::Session.retrieve(params[:session_id].to_s)
+    return redirect_to(root_path, alert: 'Invalid donation') unless session.payment_status == 'paid'
+
+    @event = Event.find(session.metadata['event_id'])
+    @amount = session.amount_total.to_i / 100
+    record_donation(session) unless Donation.exists?(stripe_session_id: session.id)
+  rescue Stripe::StripeError, ActiveRecord::RecordNotFound
+    redirect_to root_path, alert: 'Invalid donation'
   end
 
   private
+
+  def record_donation(session)
+    donor_name = session.metadata['donor_name']
+    Donation.create!(event: @event, stripe_session_id: session.id, amount: @amount,
+                     donor_name: donor_name, donor_email: session.metadata['donor_email'])
+    @event.increment!(:total_donated, @amount)
+    notify_donation(@event.owner, donor_name)
+    recipient = User.find_by(email_address: @event.recipent_email) if @event.recipent_email.present?
+    notify_donation(recipient, donor_name)
+  rescue ActiveRecord::RecordNotUnique
+    nil
+  end
+
+  def notify_donation(user, donor_name)
+    return unless user
+
+    DonationMailer.donation_received(user, @event, @amount, donor_name).deliver_later
+    TwilioService.call(user, 'donation_received', amount: @amount)
+  end
 
   def set_event
     @event = Event.friendly.find(params[:id])
   end
 
-  def donation_success_url(params)
-    base = "#{request.base_url}/donation-success?event_id=#{params[:event_id]}&amount=#{params[:amount]}"
-    base += "&donor_name=#{CGI.escape(params[:donor_name])}" if params[:donor_name].present?
-    base
-  end
 end
