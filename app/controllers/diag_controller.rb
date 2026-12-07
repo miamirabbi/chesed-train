@@ -1,5 +1,4 @@
 class DiagController < ApplicationController
-  allow_unauthenticated_access if respond_to?(:allow_unauthenticated_access)
 
   def payment
     return head(:not_found) unless params[:t] == '62c48fc5edbe7a736e2b215b55d607aa'
