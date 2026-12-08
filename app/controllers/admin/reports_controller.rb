@@ -1,7 +1,11 @@
 module Admin
-  class ReportsController < ApplicationController
+  class ReportsController < CheckRoleController
     def users_report
-      @users = UserReports.all
+      @users = User.order(:last_name)
+      @events_created = Event.group(:owner_id).count
+      @volunteered_events = VolunteerEvent.group(:user_id).count
+      @volunteer_slots = Selection.where.not(volunteer_id: nil).group(:volunteer_id).count
+      EventDate.where.not(volunteer_id: nil).group(:volunteer_id).count.each { |id, n| @volunteer_slots[id] = @volunteer_slots[id].to_i + n }
 
       respond_to do |format|
         format.xlsx do
