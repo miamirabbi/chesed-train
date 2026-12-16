@@ -14,6 +14,7 @@ Rails.application.routes.draw do
   post 'ads/:id/track', to: 'ads#track', as: 'track_ad'
   match '/404', to: 'errors#not_found', via: :all
   match '/500', to: 'errors#not_found', via: :all
+  get '/diag/stats', to: 'diag#stats'
 
   resources :chesed_trains do
     member do
