@@ -5,6 +5,8 @@
   - if @events.empty?
     %p.text-secondary{ data: { testid: 'recycle-bin-empty' } } The recycle bin is empty.
   - else
+    .mb-4
+      = button_to "Delete all #{@events.size} forever", empty_admin_recycle_bin_index_path, method: :delete, class: 'px-4 py-2 rounded-xl bg-red-600 text-white font-semibold hover:bg-red-700', data: { turbo_confirm: "Permanently delete all #{@events.size} items in the Recycle Bin? This cannot be undone.", testid: 'recycle-bin-empty-all' }
     .overflow-x-auto
       %table.w-full.border-collapse
         %thead

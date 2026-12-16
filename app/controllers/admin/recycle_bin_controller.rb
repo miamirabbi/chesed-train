@@ -14,14 +14,26 @@ module Admin
 
     def destroy
       name = @event.name
-      Event.transaction do
-        @event.update_column(:deleted_at, nil)
-        Event.find(@event.id).destroy!
-      end
+      Event.purge!(@event.id)
       redirect_to admin_recycle_bin_index_path, notice: "#{name} permanently deleted", status: :see_other
     rescue ActiveRecord::InvalidForeignKey => e
       Rails.logger.error("[recycle bin delete] #{e.message}")
       redirect_to admin_recycle_bin_index_path, notice: 'Could not delete: other records still point to it', status: :see_other
+    end
+
+    def empty
+      deleted = 0
+      failed = 0
+      Event.unscoped.where.not(deleted_at: nil).pluck(:id).each do |id|
+        Event.purge!(id)
+        deleted += 1
+      rescue StandardError => e
+        failed += 1
+        Rails.logger.error("[recycle bin empty] #{id}: #{e.message}")
+      end
+      notice = "#{deleted} permanently deleted"
+      notice += ", #{failed} could not be deleted" if failed.positive?
+      redirect_to admin_recycle_bin_index_path, notice: notice, status: :see_other
     end
 
     private

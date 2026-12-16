@@ -49,6 +49,14 @@ class Event < ApplicationRecord
 
   default_scope { where(deleted_at: nil) }
 
+  # Permanently deletes a (possibly soft-deleted) event with all its dependents.
+  def self.purge!(id)
+    transaction do
+      unscoped.where(id: id).update_all(deleted_at: nil)
+      find(id).destroy!
+    end
+  end
+
   belongs_to :owner, class_name: 'User'
   has_many :volunteer_events, dependent: :destroy
   has_many :updates, dependent: :destroy
