@@ -2,7 +2,7 @@
   .flex.flex-col.items-center.justify-center.border.border-primary.rounded-lg.p-10.w-full.relative
     %div{ class: "text-secondary lg:text-[2rem] text-[1rem] font-lato font-[700] mb-5"} Let's Start With The Basics
 
-    = form_with(model: event, class: 'space-y-4 lg:w-1/2 w-full mt-5') do |f|
+    = form_with(model: event, class: 'space-y-4 lg:w-1/2 w-full mt-5', data: { turbo: false }) do |f|
       = f.hidden_field :type, value: 'Potluck'
       
       = render partial: "shared/field", locals: { field: 'name', model: event, label: "What should we call this joint meal?", f: f }
@@ -15,6 +15,7 @@
 
       = render partial: "shared/field", locals: { field: 'preferred_time', model: event, label: "What time is the joint meal?", f: f }
       
+      = render 'shared/new_event_captcha'
       .mt-10.flex.justify-center
         = f.submit "Next", class: 'w-[11rem] button'
       

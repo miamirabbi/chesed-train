@@ -1,0 +1,20 @@
+- content_for :head do
+  %meta{ name: 'turbo-visit-control', content: 'reload' }
+- if current_user.blank? || current_user.guest?
+  %div{ class: 'flex justify-center py-2 scale-[0.85] sm:scale-100 origin-center', data: { testid: 'new-event-recaptcha' } }
+    = recaptcha_tags(noscript: false)
+%div{ 'aria-hidden': 'true', style: 'position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden;' }
+  = label_tag :event_website, 'Leave this field empty'
+  = text_field_tag :event_website, '', tabindex: '-1', autocomplete: 'off'
+:javascript
+  (function () {
+    var box = document.currentScript.closest('form');
+    if (!box || box.dataset.captchaBound) return;
+    box.dataset.captchaBound = '1';
+    box.addEventListener('submit', function (e) {
+      if (window.grecaptcha && box.querySelector('.g-recaptcha') && !window.grecaptcha.getResponse()) {
+        e.preventDefault();
+        alert('Please check the "I\'m not a robot" box.');
+      }
+    });
+  })();

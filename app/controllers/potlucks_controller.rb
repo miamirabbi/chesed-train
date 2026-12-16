@@ -32,6 +32,8 @@ class PotlucksController < ApplicationController
   end
 
   def create
+    return if blocked_new_event?(new_potluck_path)
+
     guest_user if current_user.blank?
     @event = Potluck.new(potluck_params.merge(owner: current_user, start_date: params[:potluck][:end_date]))
 

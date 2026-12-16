@@ -34,6 +34,8 @@ class ChesedTrainsController < ApplicationController
   end
 
   def create
+    return if blocked_new_event?(new_chesed_train_path)
+
     guest_user if current_user.blank?
     @event = ChesedTrain.new(chesed_train_params.merge(owner: current_user))
 

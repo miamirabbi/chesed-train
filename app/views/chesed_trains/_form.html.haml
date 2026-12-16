@@ -3,7 +3,7 @@
     %div{ class: "text-secondary lg:text-[2rem] text-[1rem] font-lato font-[700] mb-5"} 
       Who is Your Chesed Train For?
 
-    = form_with(model: event, class: 'space-y-4 lg:w-1/2 w-full mt-5') do |f|
+    = form_with(model: event, class: 'space-y-4 lg:w-1/2 w-full mt-5', data: { turbo: false }) do |f|
       = f.hidden_field :type, value: 'ChesedTrain'
       
       = render partial: "shared/field", locals: { field: 'name', model: event, label: "Title of Chesed Train", f: f }
@@ -11,6 +11,7 @@
       = render partial: "shared/field", locals: { field: 'recipent_email', model: event, label: "Recipient Email", f: f }
       = render partial: "shared/field", locals: { field: 'recipient_phone', model: event, label: "Recipient Phone (Optional)", f: f, is_needed: false }
       = render partial: "shared/field", locals: { field: 'organizer_phone', model: event, label: "Organizer Phone", f: f }
+      = render 'shared/new_event_captcha'
       .mt-10.flex.justify-center
         = f.submit "Next", class: 'w-[11rem] button'
       %div{ class: "text-center text-secondary lg:flex hidden absolute left-[10%] bottom-12  font-bold"}

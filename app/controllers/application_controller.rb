@@ -18,6 +18,20 @@ class ApplicationController < ActionController::Base
     flash[:danger] = 'You need to login or register to access this page'
   end
 
+  def blocked_new_event?(redirect_path)
+    if params[:event_website].present?
+      Rails.logger.info("[event spam] honeypot dropped from #{request.remote_ip}")
+      redirect_to root_path
+      return true
+    end
+    return false if current_user.present? && !current_user.guest?
+    return false if verify_recaptcha
+
+    flash.delete(:recaptcha_error)
+    redirect_to redirect_path, alert: %(Please check the "I'm not a robot" box.)
+    true
+  end
+
   def guest_user
     @guest_user ||= User.create(guest: true) do |user|
       user.first_name = 'Guest'
