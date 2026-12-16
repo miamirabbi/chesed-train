@@ -18,7 +18,7 @@ class ApplicationController < ActionController::Base
     flash[:danger] = 'You need to login or register to access this page'
   end
 
-  def blocked_new_event?(redirect_path)
+  def blocked_new_event?
     if params[:event_website].present?
       Rails.logger.info("[event spam] honeypot dropped from #{request.remote_ip}")
       redirect_to root_path
@@ -28,7 +28,8 @@ class ApplicationController < ActionController::Base
     return false if verify_recaptcha
 
     flash.delete(:recaptcha_error)
-    redirect_to redirect_path, alert: %(Please check the "I'm not a robot" box.)
+    flash.now[:alert] = %(Please check the "I'm not a robot" box.)
+    render :new, status: :unprocessable_entity
     true
   end
 

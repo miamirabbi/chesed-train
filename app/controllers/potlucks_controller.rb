@@ -32,13 +32,14 @@ class PotlucksController < ApplicationController
   end
 
   def create
-    return if blocked_new_event?(new_potluck_path)
+    @event = Potluck.new(potluck_params.merge(start_date: params[:potluck][:end_date]))
+    return if blocked_new_event?
 
     guest_user if current_user.blank?
-    @event = Potluck.new(potluck_params.merge(owner: current_user, start_date: params[:potluck][:end_date]))
+    @event.owner = current_user
 
     respond_to do |format|
-      if @event.save!
+      if @event.save
         format.html { redirect_to steps_potluck_path(@event, step: 2) }
         format.turbo_stream { redirect_to steps_potluck_path(@event, step: 2) }
       else
