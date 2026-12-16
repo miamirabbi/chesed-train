@@ -51,7 +51,7 @@ class Event < ApplicationRecord
 
   # Permanently deletes a (possibly soft-deleted) event with all its dependents.
   def self.purge!(id)
-    transaction do
+    transaction(requires_new: true) do
       unscoped.where(id: id).update_all(deleted_at: nil)
       find(id).destroy!
     end

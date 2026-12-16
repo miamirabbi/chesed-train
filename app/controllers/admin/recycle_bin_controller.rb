@@ -16,7 +16,7 @@ module Admin
       name = @event.name
       Event.purge!(@event.id)
       redirect_to admin_recycle_bin_index_path, notice: "#{name} permanently deleted", status: :see_other
-    rescue ActiveRecord::InvalidForeignKey => e
+    rescue StandardError => e
       Rails.logger.error("[recycle bin delete] #{e.message}")
       redirect_to admin_recycle_bin_index_path, notice: 'Could not delete: other records still point to it', status: :see_other
     end
