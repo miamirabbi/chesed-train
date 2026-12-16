@@ -3,7 +3,9 @@ class PotlucksController < ApplicationController
   before_action :check_owner, only: %i[steps update_step edit update]
   before_action :find_ad, only: %i[show]
 
-  def index; end
+  def index
+    redirect_to new_potluck_path
+  end
 
   def show
     @title = @event.name

@@ -4,7 +4,9 @@ class ChesedTrainsController < ApplicationController
   before_action :check_date, only: %i[edit update]
   before_action :find_ad, only: %i[show]
 
-  def index; end
+  def index
+    redirect_to new_chesed_train_path
+  end
 
   def show
     @title = @event.name
